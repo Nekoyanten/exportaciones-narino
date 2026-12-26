@@ -4,7 +4,7 @@
 """
 import argparse
 
-from . import config, descargar, entregar, graficas, libro_excel, limpiar, modelo, validar
+from . import config, descargar, entregar, graficas, libro_excel, limpiar, modelo, tablero, validar
 
 
 def actualizar_datos():
@@ -41,6 +41,7 @@ def main():
     h = entregar.hallazgos(con)
     entregar.escribir_tablas(con, conciliacion)
     entregar.escribir_resumen(con, h)
+    tablero.escribir(con)
     libro_excel.crear(con, h, conciliacion)
     graficas.portada(con, h)
     graficas.detalle(con, h)

@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from pipeline import graficas, modelo, validar
+from pipeline import graficas, modelo, tablero, validar
 
 # Códigos ALADI (hasta 2024) y M49 (desde 2025) de los mismos países.
 EEUU, ECUADOR, BELGICA, ZONA_FRANCA = ("249", "840"), ("239", "218"), ("087", "056"), ("901", "901")
@@ -91,3 +91,12 @@ def test_se_detiene_si_no_cuadra_con_el_boletin(construir, monkeypatch):
 def test_anios_seguidos_cambiando_de_comprador():
     assert graficas.anios_cambiando(["ESP", "ESP", "MEX", "USA"]) == 2
     assert graficas.anios_cambiando(["ESP", "MEX", "MEX"]) == 0
+
+
+def test_el_tablero_web_da_el_mismo_hhi_que_el_modelo(construir):
+    con = construir([(2025, 1, EEUU, 50), (2025, 2, ECUADOR, 30), (2025, 2, EEUU, 0), (2025, 3, BELGICA, 20)])
+    datos = tablero.armar(con)["ambitos"]["Nariño"]
+    assert datos["hhi"][-1] == pytest.approx(narino(con).hhi, abs=1e-4)
+    # El último número marca los meses con compra, un bit por mes: enero = 2, febrero = 4.
+    assert {d[0]: (d[2], d[3]) for d in datos["destinos"]} == {
+        "Estados Unidos": (50, 2), "Ecuador": (30, 4), "Bélgica": (20, 8)}

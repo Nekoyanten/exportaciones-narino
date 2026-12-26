@@ -1,0 +1,142 @@
+﻿Factura;Fecha;Cliente;Producto;Total
+F-101;03/01/2024;Tostadora La Ñapanga;Café pergamino;$ 2.530.000
+F-102;17/01/2024;Cooperativa El Galeras;Café pergamino;$ 1.589.000
+F-103;08/01/2024;Mercados del Sur;Papa;$ 676.000
+F-104;04/01/2024;Café Juanambú;Café tostado;$ 1.241.000
+F-105;08/01/2024;TIENDA DOÑA ROSA;Queso;$ 189.000
+F-106;05/02/2024;Tostadora La Ñapanga;Café pergamino;$ 3.888.000
+F-107;22/02/2024;Cooperativa El Galeras;Café pergamino;$ 2.189.000
+F-108;12/02/2024;Mercados del Sur;Papa;$ 944.000
+F-109;20/02/2024;Café Juanambú;Café tostado;$ 1.465.000
+F-110;11/02/2024;Distribuidora Pacífico;Papa;$ 5.320.000
+F-111;08/02/2024;Hotel Laguna;Café tostado;$ 527.000
+F-112;17/02/2024;Tienda Doña Rosa;Queso;$ 152.000
+F-113;20/03/2024;Tostadora La Ñapanga;Café pergamino;$ 2.899.000
+F-114;05/03/2024;Mercados del Sur;Papa;$ 856.000
+F-115;27/03/2024;Lácteos Guáitara;Queso;$ 673.000
+F-116;19/03/2024;Tienda Doña Rosa;Queso;$ 201.000
+F-117;09/04/2024;Tostadora La Ñapanga;Café pergamino;$ 2.372.000
+F-118;23/04/2024;Cooperativa El Galeras;Café pergamino;$ 2.307.000
+F-119;15/04/2024;Mercados del Sur;Papa;$ 942.000
+F-120;01/04/2024;Café Juanambú;Café tostado;$ 1.211.000
+F-121;07/04/2024;Hotel Laguna;Café tostado;pendiente
+F-122;28/04/2024;Tienda Doña Rosa;Queso;$ 153.000
+F-123;09/05/2024;Tostadora La Ñapanga;Café pergamino;$ 2.559.000
+F-124;09/05/2024;Cooperativa El Galeras;Café pergamino;$ 2.502.000
+F-125;13/05/2024;Mercados del Sur;Papa;$ 1.163.000
+F-126;08/05/2024;Distribuidora Pacífico;Papa;$ 3.868.000
+F-127;10/05/2024;Hotel Laguna;Café tostado;$ 503.000
+F-128;19/05/2024;Lácteos Guáitara;Queso;$ 618.000
+F-129;20/05/2024;Tienda Doña Rosa;Queso;$ 140.000
+F-130;28/06/2024;Tostadora La Ñapanga;Café pergamino;$ 3.660.000
+F-131;13/06/2024;Cooperativa El Galeras;Café pergamino;$ 2.572.000
+F-132;13/06/2024;Mercados del Sur;Papa;$ 843.000
+F-133;06/06/2024;Café Juanambú;Café tostado;$ 963.000
+F-134;19/06/2024;Distribuidora Pacífico;Papa;$ 5.090.000
+F-135;01/06/2024;Hotel Laguna;Café tostado;$ 320.000
+F-136;21/06/2024;Lácteos Guáitara;Queso;$ 536.000
+F-137;04/06/2024;Tienda Doña Rosa;Queso;$ 164.000
+F-138;16/07/2024;Tostadora La Ñapanga;Café pergamino;$ 3.177.000
+F-139;11/07/2024;Cooperativa El Galeras;Café pergamino;$ 1.578.000
+F-140;17/07/2024;Mercados del Sur;Papa;$ 888.000
+F-141;05/07/2024;Café Juanambú;Café tostado;$ 1.652.000
+F-142;28/07/2024;Tienda Doña Rosa;Queso;$ 195.000
+F-143;25/08/2024;Tostadora La Ñapanga;Café pergamino;$ 2.944.000
+F-144;21/08/2024;Cooperativa El Galeras;Café pergamino;$ 2.152.000
+F-145;28/08/2024;Mercados del Sur;Papa;$ 1.068.000
+F-146;26/08/2024;Café Juanambú;Café tostado;$ 1.097.000
+F-147;01/08/2024;Distribuidora Pacífico;Papa;$ 4.851.000
+F-148;12/08/2024;Tienda Doña Rosa;Queso;$ 147.000
+F-149;12/09/2024;Tostadora La Ñapanga;Café pergamino;$ 4.039.000
+F-150;11/09/2024;Cooperativa El Galeras;Café pergamino;$ 1.599.000
+F-151;27/09/2024;Mercados del Sur;Papa;$ 967.000
+F-152;21/09/2024;Café Juanambú;Café tostado;$ 1.619.000
+F-153;26/09/2024;Distribuidora Pacífico;Papa;$ 5.262.000
+F-154;21/09/2024;Lácteos Guáitara;Queso;$ 802.000
+F-155;13/09/2024;Tienda Doña Rosa;Queso;$ 212.000
+F-156;06/10/2024;Tostadora La Ñapanga;Café pergamino;$ 3.667.000
+F-157;15/10/2024;Cooperativa El Galeras;Café pergamino;$ 1.630.000
+F-158;16/10/2024;Mercados del Sur;Papa;$ 709.000
+F-159;05/10/2024;Café Juanambú;Café tostado;$ 1.183.000
+F-160;04/10/2024;Distribuidora Pacífico;Papa;$ 5.662.000
+F-161;sin fecha;Hotel Laguna;Café tostado;$ 529.000
+F-162;07/10/2024;LÁCTEOS GUÁITARA;Queso;$ 796.000
+F-163;09/10/2024;Tienda Doña Rosa;Queso;$ 152.000
+F-164;24/11/2024;Tostadora La Ñapanga;Café pergamino;$ 3.842.000
+F-165;17/11/2024;Cooperativa El Galeras;Café pergamino;$ 2.047.000
+F-166;18/11/2024;Mercados del Sur;Papa;$ 1.126.000
+F-167;25/11/2024;Café Juanambú;Café tostado;$ 1.308.000
+F-168;06/11/2024;Distribuidora Pacífico;Papa;$ 3.371.000
+F-169;02/11/2024;Hotel Laguna;Café tostado;$ 450.000
+F-170;26/11/2024;Lácteos Guáitara;Queso;$ 657.000
+F-171;07/11/2024;Tienda Doña Rosa;Queso;$ 221.000
+F-172;18/12/2024;Tostadora La Ñapanga;Café pergamino;$ 3.723.000
+F-173;11/12/2024;Cooperativa El Galeras;Café pergamino;$ 2.596.000
+F-174;23/12/2024;Mercados del Sur;Papa;$ 903.000
+F-175;17/12/2024;Café Juanambú;Café tostado;$ 1.306.000
+F-176;27/01/2025;Tostadora La Ñapanga;Café pergamino;$ 4.143.000
+F-177;11/01/2025;Cooperativa El Galeras;Café pergamino;$ 2.494.000
+F-178;22/01/2025;Mercados del Sur;Papa;$ 950.000
+F-179;23/01/2025;Café Juanambú;Café tostado;$ 1.257.000
+F-180;15/01/2025;Hotel Laguna;Café tostado;$ 447.000
+F-181;16/01/2025;Lácteos Guáitara;Queso;$ 1.033.000
+F-182;23/01/2025;Tienda Doña Rosa;Queso;$ 248.000
+F-183;07/02/2025;Tostadora La Ñapanga;Café pergamino;$ 4.037.000
+F-184;11/02/2025;Cooperativa El Galeras;Café pergamino;$ 1.983.000
+F-185;11/02/2025;MERCADOS DEL SUR;Papa;$ 1.085.000
+F-186;04/02/2025;Café Juanambú;Café tostado;$ 1.426.000
+F-187;25/02/2025;TIENDA DOÑA ROSA;Queso;$ 193.000
+F-188;28/03/2025;Tostadora La Ñapanga;Café pergamino;$ 4.614.000
+F-189;17/03/2025;Mercados del Sur;Papa;$ 962.000
+F-190;02/03/2025;Café Juanambú;Café tostado;$ 1.820.000
+F-191;01/03/2025;;Café tostado;$ 650.000
+F-192;28/04/2025;Tostadora La Ñapanga;Café pergamino;$ 4.855.000
+F-193;14/04/2025;Cooperativa El Galeras;Café pergamino;$ 1.856.000
+F-194;08/04/2025;Café Juanambú;Café tostado;$ 1.263.000
+F-195;21/04/2025;Lácteos Guáitara;Queso;$ 657.000
+F-196;17/04/2025;Tienda Doña Rosa;Queso;$ 260.000
+F-197;09/05/2025;Tostadora La Ñapanga;Café pergamino;$ 3.449.000
+F-198;07/05/2025;Cooperativa El Galeras;Café pergamino;$ 1.867.000
+F-199;22/05/2025;Mercados del Sur;Papa;$ 953.000
+F-200;17/05/2025;Hotel Laguna;Café tostado;$ 630.000
+F-201;07/05/2025;Lácteos Guáitara;Queso;$ 674.000
+F-202;12/06/2025;Tostadora La Ñapanga;Café pergamino;$ 4.326.000
+F-203;09/06/2025;Mercados del Sur;Papa;$ 797.000
+F-204;13/06/2025;Café Juanambú;Café tostado;$ 1.192.000
+F-205;15/06/2025;Lácteos Guáitara;Queso;$ 687.000
+F-206;12/06/2025;TIENDA DOÑA ROSA;Queso;$ 194.000
+F-207;10/07/2025;Mercados del Sur;Papa;$ 953.000
+F-208;03/07/2025;Café Juanambú;Café tostado;$ 1.316.000
+F-209;01/07/2025;Hotel Laguna;Café tostado;$ 431.000
+F-210;19/07/2025;Lácteos Guáitara;Queso;$ 967.000
+F-211;08/07/2025;Tienda Doña Rosa;Queso;$ 161.000
+F-212;05/08/2025;Tostadora La Ñapanga;Café pergamino;$ 5.098.000
+F-213;13/08/2025;Cooperativa El Galeras;Café pergamino;$ 2.965.000
+F-214;10/08/2025;Mercados del Sur;Papa;$ 1.274.000
+F-215;21/08/2025;Hotel Laguna;Café tostado;$ 631.000
+F-216;17/08/2025;Lácteos Guáitara;Queso;$ 911.000
+F-217;01/08/2025;Tienda Doña Rosa;Queso;$ 234.000
+F-218;22/09/2025;Tostadora La Ñapanga;Café pergamino;$ 4.202.000
+F-219;21/09/2025;MERCADOS DEL SUR;Papa;$ 845.000
+F-220;18/09/2025;Café Juanambú;Café tostado;$ 1.240.000
+F-221;08/09/2025;Distribuidora Pacífico;Papa;$ 4.268.000
+F-222;24/09/2025;Hotel Laguna;Café tostado;$ 369.000
+F-223;16/10/2025;Tostadora La Ñapanga;Café pergamino;$ 4.062.000
+F-224;24/10/2025;Cooperativa El Galeras;Café pergamino;$ 1.955.000
+F-225;15/10/2025;Mercados del Sur;Papa;$ 943.000
+F-226;22/10/2025;Café Juanambú;Café tostado;$ 1.510.000
+F-227;07/10/2025;Distribuidora Pacífico;Papa;$ 4.368.000
+F-228;24/10/2025;Hotel Laguna;Café tostado;$ 414.000
+F-229;16/10/2025;Tienda Doña Rosa;Queso;$ 176.000
+F-230;22/11/2025;Tostadora La Ñapanga;Café pergamino;$ 4.413.000
+F-231;15/11/2025;Cooperativa El Galeras;Café pergamino;$ 2.954.000
+F-232;07/11/2025;Mercados del Sur;Papa;$ 867.000
+F-233;10/11/2025;Café Juanambú;Café tostado;$ 1.221.000
+F-234;07/11/2025;Tienda Doña Rosa;Queso;$ 194.000
+F-235;09/12/2025;Tostadora La Ñapanga;Café pergamino;$ 3.017.000
+F-236;04/12/2025;Mercados del Sur;Papa;$ 1.341.000
+F-237;01/12/2025;Distribuidora Pacífico;Papa;$ 7.432.000
+F-238;13/12/2025;Hotel Laguna;Café tostado;$ 667.000
+F-239;11/12/2025;Lácteos Guáitara;Queso;$ 637.000
+F-240;11/12/2025;Tienda Doña Rosa;Queso;$ 202.000
+;;TOTAL;;$ 1.000.000

@@ -2,6 +2,8 @@
 
 Mide, con datos oficiales del DANE, qué exporta Nariño, quién lo compra y qué pasaría si un comprador grande deja de comprar.
 
+**[Abrir el tablero](https://nekoyanten.github.io/exportaciones-narino/)** · También analiza tus propias ventas: sube un Excel o un CSV.
+
 ![Participación de los compradores de Nariño y concentración desde 2011](docs/capturas/portada.webp)
 
 ## La respuesta corta
@@ -27,9 +29,18 @@ El DANE publica cada mes las declaraciones de exportación, pero en archivos sue
 - Detecta qué archivos publicó o corrigió el DANE y descarga solo esos.
 - Une 190 meses, 2011 a 2026, en una sola base.
 - Calcula participación, HHI, tres primeros compradores y frecuencia de compra para Nariño, Colombia y los demás departamentos.
-- Simula en Excel la caída de cualquier comprador.
+- Simula la caída de cualquier comprador, en la web o en Excel.
+- Analiza el archivo de cualquier negocio: reconoce las columnas, limpia los datos, explica qué filas dejó fuera y muestra las gráficas.
 - Compara sus totales con el boletín oficial y se detiene si no cuadran.
 - Se ejecuta solo dos veces al mes y guarda los datos nuevos.
+
+## Analizar tus propias ventas
+
+1. Abre el [tablero](https://nekoyanten.github.io/exportaciones-narino/) y toca **Analizar mis datos**.
+2. Elige un Excel (.xlsx) o CSV con una venta por fila. Necesita quién compró y por cuánto; la fecha y el producto son opcionales. Hay un ejemplo inventado para probar.
+3. Confirma las columnas y toca **Ver el análisis**.
+
+El archivo no se envía a ningún servidor: se lee y se calcula en el navegador.
 
 ## Tecnologías
 
@@ -38,14 +49,15 @@ El DANE publica cada mes las declaraciones de exportación, pero en archivos sue
 | Python (pandas) | Descargar, limpiar y unificar los archivos |
 | SQL (DuckDB) | Modelo en estrella, indicadores y validaciones |
 | Excel | Cálculo del riesgo con fórmulas y simulador |
-| Power BI | Tablero para explorar: consultas, medidas y diseño en [powerbi/](powerbi/GUIA-TABLERO.md) |
+| JavaScript, HTML y CSS | Tablero web y análisis de archivos propios, sin servidor |
+| Power BI | Versión en construcción: consultas, medidas y diseño en [powerbi/](powerbi/GUIA-TABLERO.md) |
 | GitHub Actions | Actualización programada |
 | pytest | Pruebas con casos que se verifican a mano |
 
 ```
 DANE  →  Python  →  SQL  →  validaciones  →  CSV    →  Power BI
           limpia    modela     compara        Excel  →  simulador
-                               con el boletín
+                               con el boletín JSON   →  tablero web
 ```
 
 ## Cómo ejecutarlo
@@ -61,7 +73,9 @@ pip install -r requirements.txt
 python -m pipeline --sin-descargar # usa los datos incluidos; tarda segundos
 ```
 
-Para consultar al DANE y traer lo nuevo: `python -m pipeline`. Para las pruebas: `python -m pytest`.
+Para consultar al DANE y traer lo nuevo: `python -m pipeline`. Para las pruebas: `python -m pytest` y `node --test tests/*.mjs`.
+
+Para ver el tablero en tu equipo: `python -m http.server -d docs` y abre `http://localhost:8000`.
 
 ## Decisiones y aprendizajes
 
@@ -81,7 +95,9 @@ El detalle está en [docs/METODOLOGIA.md](docs/METODOLOGIA.md) y las fuentes, en
 
 ## Estado
 
-Datos, modelo y Excel: funcionando. Actualización programada: configurada. Tablero de Power BI: en construcción, con diseño, consultas y medidas listos.
+Datos, modelo, Excel, tablero web y actualización programada: funcionando. Tablero de Power BI: pendiente, con diseño, consultas y medidas listos.
+
+La lectura de Excel en el navegador usa [read-excel-file](https://www.npmjs.com/package/read-excel-file), con licencia MIT.
 
 ---
 
