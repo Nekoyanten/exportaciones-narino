@@ -1,0 +1,226 @@
+pais_id,pais,bloque,es_zona_franca
+ABW,Aruba,Otros,false
+AFG,Afganistán,Otros,false
+AGO,Angola,Otros,false
+AIA,Anguila,Otros,false
+ALB,Albania,Otros,false
+AND,Andorra,Otros,false
+ANT,Antillas Neerlandesas,Otros,false
+ARE,Emiratos Árabes Unidos,Otros,false
+ARG,Argentina,Otros,false
+ARM,Armenia,Otros,false
+ASM,Samoa Americana,Otros,false
+ATG,Antigua y Barbuda,Otros,false
+AUS,Australia,Otros,false
+AUT,Austria,Unión Europea,false
+AZE,Azerbaiyán,Otros,false
+BDI,Burundi,Otros,false
+BEL,Bélgica,Unión Europea,false
+BEN,Benin,Otros,false
+BES,"Bonaire, San Eustaquio y Saba",Otros,false
+BFA,Burkina Faso,Otros,false
+BGD,Bangladesh,Otros,false
+BGR,Bulgaria,Unión Europea,false
+BHR,Bahrein,Otros,false
+BHS,Bahamas,Otros,false
+BIH,Bosnia y Herzegovina,Otros,false
+BLR,Belarús,Otros,false
+BLZ,Belice,Otros,false
+BMU,Bermuda,Otros,false
+BOL,Bolivia,Comunidad Andina,false
+BRA,Brasil,Otros,false
+BRB,Barbados,Otros,false
+BRN,Brunei Darussalam,Otros,false
+BWA,Botswana,Otros,false
+CAF,República Centroafricana,Otros,false
+CAN,Canadá,T-MEC,false
+CHE,Suiza,Otros,false
+CHL,Chile,Otros,false
+CHN,China,Otros,false
+CIV,Costa de Marfil,Otros,false
+CMR,Camerún,Otros,false
+COD,Rep. Dem. del Congo,Otros,false
+COG,Congo,Otros,false
+COK,Islas Cook,Otros,false
+COL,Colombia,Otros,false
+COM,Comoras,Otros,false
+CPV,Cabo Verde,Otros,false
+CRI,Costa Rica,Otros,false
+CUB,Cuba,Otros,false
+CUW,Curazao,Otros,false
+CYM,Islas Caimán,Otros,false
+CYP,Chipre,Unión Europea,false
+CZE,Chequia,Unión Europea,false
+DEU,Alemania,Unión Europea,false
+DJI,Djibouti,Otros,false
+DMA,Dominica,Otros,false
+DNK,Dinamarca,Unión Europea,false
+DOM,República Dominicana,Otros,false
+DZA,Argelia,Otros,false
+ECU,Ecuador,Comunidad Andina,false
+EGY,Egipto,Otros,false
+ERI,Eritrea,Otros,false
+ESP,España,Unión Europea,false
+EST,Estonia,Unión Europea,false
+ETH,Etiopía,Otros,false
+FIN,Finlandia,Unión Europea,false
+FJI,Fiji,Otros,false
+FRA,Francia,Unión Europea,false
+FRO,Islas Feroe,Otros,false
+FSM,Micronesia,Otros,false
+GAB,Gabón,Otros,false
+GBR,Reino Unido,Otros,false
+GEO,Georgia,Otros,false
+GHA,Ghana,Otros,false
+GIB,Gibraltar,Otros,false
+GIN,Guinea,Otros,false
+GLP,Guadalupe,Otros,false
+GMB,Gambia,Otros,false
+GNB,Guinea-Bissau,Otros,false
+GNQ,Guinea Ecuatorial,Otros,false
+GRC,Grecia,Unión Europea,false
+GRD,Granada,Otros,false
+GTM,Guatemala,Otros,false
+GUF,Guayana Francesa,Otros,false
+GUM,Guam,Otros,false
+GUY,Guyana,Otros,false
+HKG,Hong Kong,Otros,false
+HND,Honduras,Otros,false
+HRV,Croacia,Unión Europea,false
+HTI,Haití,Otros,false
+HUN,Hungría,Unión Europea,false
+IDN,Indonesia,Otros,false
+IND,India,Otros,false
+IOT,Territorio Británico del Océano Índico,Otros,false
+IRL,Irlanda,Unión Europea,false
+IRN,Irán,Otros,false
+IRQ,Iraq,Otros,false
+ISL,Islandia,Otros,false
+ISR,Israel,Otros,false
+ITA,Italia,Unión Europea,false
+JAM,Jamaica,Otros,false
+JOR,Jordania,Otros,false
+JPN,Japón,Otros,false
+KAZ,Kazajstán,Otros,false
+KEN,Kenya,Otros,false
+KGZ,Kirguistán,Otros,false
+KHM,Camboya,Otros,false
+KNA,Saint Kitts y Nevis,Otros,false
+KOR,Corea del Sur,Otros,false
+KWT,Kuwait,Otros,false
+LAO,Laos,Otros,false
+LBN,Líbano,Otros,false
+LBR,Liberia,Otros,false
+LBY,Libia,Otros,false
+LCA,Santa Lucía,Otros,false
+LIE,Liechtenstein,Otros,false
+LKA,Sri Lanka,Otros,false
+LSO,Lesotho,Otros,false
+LTU,Lituania,Unión Europea,false
+LUX,Luxemburgo,Unión Europea,false
+LVA,Letonia,Unión Europea,false
+MAC,Macao,Otros,false
+MAR,Marruecos,Otros,false
+MCO,Mónaco,Otros,false
+MDA,Moldavia,Otros,false
+MDG,Madagascar,Otros,false
+MDV,Maldivas,Otros,false
+MEX,México,T-MEC,false
+MHL,Islas Marshall,Otros,false
+MKD,Macedonia del Norte,Otros,false
+MLI,Malí,Otros,false
+MLT,Malta,Unión Europea,false
+MMR,Myanmar,Otros,false
+MNE,Montenegro,Otros,false
+MNG,Mongolia,Otros,false
+MNP,Islas Marianas Septentrionales,Otros,false
+MOZ,Mozambique,Otros,false
+MRT,Mauritania,Otros,false
+MSR,Montserrat,Otros,false
+MTQ,Martinica,Otros,false
+MUS,Mauricio,Otros,false
+MWI,Malawi,Otros,false
+MYS,Malasia,Otros,false
+NAM,Namibia,Otros,false
+NCL,Nueva Caledonia,Otros,false
+NER,Níger,Otros,false
+NFK,Isla Norfolk,Otros,false
+NGA,Nigeria,Otros,false
+NIC,Nicaragua,Otros,false
+NLD,Países Bajos,Unión Europea,false
+NOR,Noruega,Otros,false
+NPL,Nepal,Otros,false
+NZL,Nueva Zelanda,Otros,false
+OMN,Omán,Otros,false
+PAK,Pakistán,Otros,false
+PAN,Panamá,Otros,false
+PCN,Pitcairn,Otros,false
+PER,Perú,Comunidad Andina,false
+PHL,Filipinas,Otros,false
+PLW,Palau,Otros,false
+PNG,Papúa Nueva Guinea,Otros,false
+POL,Polonia,Unión Europea,false
+PRI,Puerto Rico,Otros,false
+PRK,Corea del Norte,Otros,false
+PRT,Portugal,Unión Europea,false
+PRY,Paraguay,Otros,false
+PSE,Estado de Palestina,Otros,false
+PYF,Polinesia Francesa,Otros,false
+QAT,Qatar,Otros,false
+REU,Reunión,Otros,false
+ROU,Rumania,Unión Europea,false
+RUS,Rusia,Otros,false
+RWA,Ruanda,Otros,false
+SAU,Arabia Saudita,Otros,false
+SDN,Sudán,Otros,false
+SEN,Senegal,Otros,false
+SGP,Singapur,Otros,false
+SLB,Islas Salomón,Otros,false
+SLE,Sierra Leona,Otros,false
+SLV,El Salvador,Otros,false
+SMR,San Marino,Otros,false
+SOM,Somalia,Otros,false
+SRB,Serbia,Otros,false
+STP,Santo Tomé y Príncipe,Otros,false
+SUR,Surinam,Otros,false
+SVK,Eslovaquia,Unión Europea,false
+SVN,Eslovenia,Unión Europea,false
+SWE,Suecia,Unión Europea,false
+SWZ,Eswatini,Otros,false
+SXM,San Martín,Otros,false
+SYC,Seychelles,Otros,false
+SYR,Siria,Otros,false
+TCA,Islas Turcas y Caicos,Otros,false
+TCD,Chad,Otros,false
+TGO,Togo,Otros,false
+THA,Tailandia,Otros,false
+TJK,Tayikistán,Otros,false
+TKL,Tokelau,Otros,false
+TKM,Turkmenistán,Otros,false
+TLS,Timor-Leste,Otros,false
+TON,Tonga,Otros,false
+TTO,Trinidad y Tobago,Otros,false
+TUN,Túnez,Otros,false
+TUR,Turquía,Otros,false
+TWN,Taiwán,Otros,false
+TZA,Tanzania,Otros,false
+UGA,Uganda,Otros,false
+UKR,Ucrania,Otros,false
+URY,Uruguay,Otros,false
+USA,Estados Unidos,T-MEC,false
+UZB,Uzbekistán,Otros,false
+VAT,Santa Sede,Otros,false
+VCT,San Vicente y las Granadinas,Otros,false
+VEN,Venezuela,Otros,false
+VGB,Islas Vírgenes Británicas,Otros,false
+VIR,Islas Vírgenes (EE. UU.),Otros,false
+VNM,Vietnam,Otros,false
+VUT,Vanuatu,Otros,false
+WSM,Samoa,Otros,false
+XCF,Zonas francas de Colombia,Zona franca (Colombia),true
+XXX,Código desconocido,Otros,false
+YEM,Yemen,Otros,false
+ZAF,Sudáfrica,Otros,false
+ZMB,Zambia,Otros,false
+ZWE,Zimbabwe,Otros,false
+ZZZ,No declarado,Otros,false

@@ -1,0 +1,254 @@
+pais_id,pais,bloque
+ABW,Aruba,Otros
+AFG,Afganistán,Otros
+AGO,Angola,Otros
+AIA,Anguila,Otros
+ALA,Islas Åland,Otros
+ALB,Albania,Otros
+AND,Andorra,Otros
+ANT,Antillas Neerlandesas,Otros
+ARE,Emiratos Árabes Unidos,Otros
+ARG,Argentina,Otros
+ARM,Armenia,Otros
+ASM,Samoa Americana,Otros
+ATA,Antártida,Otros
+ATF,Territorio de las Tierras Australes Francesas,Otros
+ATG,Antigua y Barbuda,Otros
+AUS,Australia,Otros
+AUT,Austria,Unión Europea
+AZE,Azerbaiyán,Otros
+BDI,Burundi,Otros
+BEL,Bélgica,Unión Europea
+BEN,Benin,Otros
+BES,"Bonaire, San Eustaquio y Saba",Otros
+BFA,Burkina Faso,Otros
+BGD,Bangladesh,Otros
+BGR,Bulgaria,Unión Europea
+BHR,Bahrein,Otros
+BHS,Bahamas,Otros
+BIH,Bosnia y Herzegovina,Otros
+BLM,San Bartolome,Otros
+BLR,Belarús,Otros
+BLZ,Belice,Otros
+BMU,Bermuda,Otros
+BOL,Bolivia,Comunidad Andina
+BRA,Brasil,Otros
+BRB,Barbados,Otros
+BRN,Brunei Darussalam,Otros
+BTN,Bután,Otros
+BVT,Isla Bouvet,Otros
+BWA,Botswana,Otros
+CAF,República Centroafricana,Otros
+CAN,Canadá,T-MEC
+CCK,Islas Cocos,Otros
+CHE,Suiza,Otros
+CHL,Chile,Otros
+CHN,China,Otros
+CIV,Costa de Marfil,Otros
+CMR,Camerún,Otros
+COD,Rep. Dem. del Congo,Otros
+COG,Congo,Otros
+COK,Islas Cook,Otros
+COL,Colombia,Otros
+COM,Comoras,Otros
+CPV,Cabo Verde,Otros
+CRI,Costa Rica,Otros
+CUB,Cuba,Otros
+CUW,Curazao,Otros
+CXR,Isla Christmas,Otros
+CYM,Islas Caimán,Otros
+CYP,Chipre,Unión Europea
+CZE,Chequia,Unión Europea
+DEU,Alemania,Unión Europea
+DJI,Djibouti,Otros
+DMA,Dominica,Otros
+DNK,Dinamarca,Unión Europea
+DOM,República Dominicana,Otros
+DZA,Argelia,Otros
+ECU,Ecuador,Comunidad Andina
+EGY,Egipto,Otros
+ERI,Eritrea,Otros
+ESH,Sahara Occidental,Otros
+ESP,España,Unión Europea
+EST,Estonia,Unión Europea
+ETH,Etiopía,Otros
+FIN,Finlandia,Unión Europea
+FJI,Fiji,Otros
+FLK,Islas Malvinas,Otros
+FRA,Francia,Unión Europea
+FRO,Islas Feroe,Otros
+FSM,Micronesia,Otros
+GAB,Gabón,Otros
+GBR,Reino Unido,Otros
+GEO,Georgia,Otros
+GGY,Guernsey,Otros
+GHA,Ghana,Otros
+GIB,Gibraltar,Otros
+GIN,Guinea,Otros
+GLP,Guadalupe,Otros
+GMB,Gambia,Otros
+GNB,Guinea-Bissau,Otros
+GNQ,Guinea Ecuatorial,Otros
+GRC,Grecia,Unión Europea
+GRD,Granada,Otros
+GRL,Groenlandia,Otros
+GTM,Guatemala,Otros
+GUF,Guayana Francesa,Otros
+GUM,Guam,Otros
+GUY,Guyana,Otros
+HKG,Hong Kong,Otros
+HMD,Islas Heard y McDonald,Otros
+HND,Honduras,Otros
+HRV,Croacia,Unión Europea
+HTI,Haití,Otros
+HUN,Hungría,Unión Europea
+IDN,Indonesia,Otros
+IMN,Isla de Man,Otros
+IND,India,Otros
+IOT,Territorio Británico del Océano Índico,Otros
+IRL,Irlanda,Unión Europea
+IRN,Irán,Otros
+IRQ,Iraq,Otros
+ISL,Islandia,Otros
+ISR,Israel,Otros
+ITA,Italia,Unión Europea
+JAM,Jamaica,Otros
+JEY,Jersey,Otros
+JOR,Jordania,Otros
+JPN,Japón,Otros
+KAZ,Kazajstán,Otros
+KEN,Kenya,Otros
+KGZ,Kirguistán,Otros
+KHM,Camboya,Otros
+KIR,Kiribati,Otros
+KNA,Saint Kitts y Nevis,Otros
+KOR,Corea del Sur,Otros
+KWT,Kuwait,Otros
+LAO,Laos,Otros
+LBN,Líbano,Otros
+LBR,Liberia,Otros
+LBY,Libia,Otros
+LCA,Santa Lucía,Otros
+LIE,Liechtenstein,Otros
+LKA,Sri Lanka,Otros
+LSO,Lesotho,Otros
+LTU,Lituania,Unión Europea
+LUX,Luxemburgo,Unión Europea
+LVA,Letonia,Unión Europea
+MAC,Macao,Otros
+MAF,San Martín,Otros
+MAR,Marruecos,Otros
+MCO,Mónaco,Otros
+MDA,Moldavia,Otros
+MDG,Madagascar,Otros
+MDV,Maldivas,Otros
+MEX,México,T-MEC
+MHL,Islas Marshall,Otros
+MKD,Macedonia del Norte,Otros
+MLI,Malí,Otros
+MLT,Malta,Unión Europea
+MMR,Myanmar,Otros
+MNE,Montenegro,Otros
+MNG,Mongolia,Otros
+MNP,Islas Marianas Septentrionales,Otros
+MOZ,Mozambique,Otros
+MRT,Mauritania,Otros
+MSR,Montserrat,Otros
+MTQ,Martinica,Otros
+MUS,Mauricio,Otros
+MWI,Malawi,Otros
+MYS,Malasia,Otros
+MYT,Mayotte,Otros
+NAM,Namibia,Otros
+NCL,Nueva Caledonia,Otros
+NER,Níger,Otros
+NFK,Isla Norfolk,Otros
+NGA,Nigeria,Otros
+NIC,Nicaragua,Otros
+NIU,Niue,Otros
+NLD,Países Bajos,Unión Europea
+NOR,Noruega,Otros
+NPL,Nepal,Otros
+NRU,Nauru,Otros
+NZL,Nueva Zelanda,Otros
+OMN,Omán,Otros
+PAK,Pakistán,Otros
+PAN,Panamá,Otros
+PCN,Pitcairn,Otros
+PER,Perú,Comunidad Andina
+PHL,Filipinas,Otros
+PLW,Palau,Otros
+PNG,Papúa Nueva Guinea,Otros
+POL,Polonia,Unión Europea
+PRI,Puerto Rico,Otros
+PRK,Corea del Norte,Otros
+PRT,Portugal,Unión Europea
+PRY,Paraguay,Otros
+PSE,Estado de Palestina,Otros
+PYF,Polinesia Francesa,Otros
+QAT,Qatar,Otros
+REU,Reunión,Otros
+ROU,Rumania,Unión Europea
+RUS,Rusia,Otros
+RWA,Ruanda,Otros
+SAU,Arabia Saudita,Otros
+SDN,Sudán,Otros
+SEN,Senegal,Otros
+SGP,Singapur,Otros
+SGS,Georgia del Sur y las Islas Sandwich del Sur,Otros
+SHN,Santa Elena,Otros
+SJM,Islas Svalbard y Jan Mayen,Otros
+SLB,Islas Salomón,Otros
+SLE,Sierra Leona,Otros
+SLV,El Salvador,Otros
+SMR,San Marino,Otros
+SOM,Somalia,Otros
+SPM,San Pedro y Miquelón,Otros
+SRB,Serbia,Otros
+SSD,Sudán del Sur,Otros
+STP,Santo Tomé y Príncipe,Otros
+SUR,Surinam,Otros
+SVK,Eslovaquia,Unión Europea
+SVN,Eslovenia,Unión Europea
+SWE,Suecia,Unión Europea
+SWZ,Eswatini,Otros
+SXM,San Martín,Otros
+SYC,Seychelles,Otros
+SYR,Siria,Otros
+TCA,Islas Turcas y Caicos,Otros
+TCD,Chad,Otros
+TGO,Togo,Otros
+THA,Tailandia,Otros
+TJK,Tayikistán,Otros
+TKL,Tokelau,Otros
+TKM,Turkmenistán,Otros
+TLS,Timor-Leste,Otros
+TON,Tonga,Otros
+TTO,Trinidad y Tobago,Otros
+TUN,Túnez,Otros
+TUR,Turquía,Otros
+TUV,Tuvalu,Otros
+TWN,Taiwán,Otros
+TZA,Tanzania,Otros
+UGA,Uganda,Otros
+UKR,Ucrania,Otros
+UMI,Islas menores alejadas de Estados Unidos,Otros
+URY,Uruguay,Otros
+USA,Estados Unidos,T-MEC
+UZB,Uzbekistán,Otros
+VAT,Santa Sede,Otros
+VCT,San Vicente y las Granadinas,Otros
+VEN,Venezuela,Otros
+VGB,Islas Vírgenes Británicas,Otros
+VIR,Islas Vírgenes (EE. UU.),Otros
+VNM,Vietnam,Otros
+VUT,Vanuatu,Otros
+WLF,Islas Wallis y Futuna,Otros
+WSM,Samoa,Otros
+XCF,Zonas francas de Colombia,Zona franca (Colombia)
+YEM,Yemen,Otros
+ZAF,Sudáfrica,Otros
+ZMB,Zambia,Otros
+ZWE,Zimbabwe,Otros
+ZZZ,No declarado,Otros
+XXX,Código desconocido,Otros

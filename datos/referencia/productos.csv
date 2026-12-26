@@ -1,0 +1,34 @@
+producto_id,producto,grupo
+0901,Café,Agro
+1511,Aceite de palma,Agro
+0303,Pescado congelado,Agro
+0302,Pescado fresco,Agro
+0805,Cítricos (limón),Agro
+0811,Frutas congeladas,Agro
+1104,Cereales trabajados,Agro
+0603,Flores,Agro
+0803,Banano y plátano,Agro
+0804,Aguacate y otras frutas,Agro
+1701,Azúcar,Agro
+2101,Extractos de café,Agro
+1704,Confitería,Agro
+0102,Ganado en pie,Agro
+7108,Oro,Minería
+2616,Minerales de metales preciosos,Minería
+2603,Minerales de cobre,Minería
+2709,Petróleo crudo,Energía
+2710,Combustibles refinados,Energía
+2701,Carbón,Energía
+2704,Coque,Energía
+2716,Energía eléctrica,Energía
+7202,Ferroníquel,Industria
+7404,Chatarra de cobre,Industria
+7610,Estructuras de aluminio,Industria
+3808,Insecticidas y agroquímicos,Industria
+3004,Medicamentos,Industria
+3902,Polipropileno,Industria
+3904,PVC,Industria
+8504,Transformadores eléctricos,Industria
+3304,Cosméticos,Industria
+8703,Automóviles,Industria
+OTRO,Otros productos,Otros

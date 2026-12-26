@@ -1,0 +1,11 @@
+# La base se reconstruye en segundos desde datos/anuales
+*.duckdb
+*.duckdb.wal
+# Archivos originales del DANE (unos 800 MB): se descargan, no se versionan
+datos/crudos/
+.venv/
+__pycache__/
+.pytest_cache/
+# Temporales de Excel y Power BI
+~$*
+.pbi/

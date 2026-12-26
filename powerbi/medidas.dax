@@ -1,0 +1,129 @@
+// MEDIDAS DEL TABLERO
+// Vista de consultas DAX: pega todo, pulsa Ejecutar y compara el resultado con la
+// tabla de control de GUIA-TABLERO.md. Si coincide: "Actualizar modelo con cambios".
+//
+// Las fechas se filtran con EDATE y no con funciones como DATESINPERIOD porque la
+// tabla Fecha tiene una fila por mes y esas funciones necesitan una fila por día.
+
+DEFINE
+    // ---------- Valor exportado ----------
+    MEASURE Medidas[FOB] = SUM ( Hechos[fob_usd] )
+
+    MEASURE Medidas[FOB sin zonas francas] =
+        CALCULATE ( [FOB], KEEPFILTERS ( Pais[es_zona_franca] = FALSE () ) )
+
+    MEASURE Medidas[FOB 12m] =
+        VAR Corte = MAX ( Fecha[fecha] )
+        RETURN
+            CALCULATE (
+                [FOB sin zonas francas],
+                FILTER ( ALL ( Fecha ), Fecha[fecha] > EDATE ( Corte, -12 ) && Fecha[fecha] <= Corte )
+            )
+
+    MEASURE Medidas[FOB 12m anterior] =
+        VAR Corte = EDATE ( MAX ( Fecha[fecha] ), -12 )
+        RETURN
+            CALCULATE (
+                [FOB sin zonas francas],
+                FILTER ( ALL ( Fecha ), Fecha[fecha] > EDATE ( Corte, -12 ) && Fecha[fecha] <= Corte )
+            )
+
+    MEASURE Medidas[Variación 12m] =
+        DIVIDE ( [FOB 12m] - [FOB 12m anterior], [FOB 12m anterior] )
+
+    // ---------- Concentración ----------
+    MEASURE Medidas[FOB 12m todos los países] =
+        CALCULATE ( [FOB 12m], ALL ( Pais ) )
+
+    MEASURE Medidas[Participación] =
+        DIVIDE ( [FOB 12m], [FOB 12m todos los países] )
+
+    MEASURE Medidas[HHI] =
+        VAR Total = [FOB 12m todos los países]
+        RETURN
+            CALCULATE (
+                SUMX ( VALUES ( Pais[pais] ), DIVIDE ( [FOB 12m], Total ) ^ 2 ),
+                ALL ( Pais )
+            )
+
+    MEASURE Medidas[HHI Colombia] =
+        CALCULATE ( [HHI], ALL ( Departamento ) )
+
+    MEASURE Medidas[Compradores equivalentes] = DIVIDE ( 1, [HHI] )
+
+    MEASURE Medidas[Nivel de concentración] =
+        SWITCH ( TRUE (), [HHI] > 0.18, "Alta", [HHI] >= 0.10, "Moderada", "Baja" )
+
+    MEASURE Medidas[Límite alto] = 0.18
+
+    MEASURE Medidas[Principal destino] =
+        MAXX ( TOPN ( 1, ALL ( Pais[pais] ), [FOB 12m], DESC ), Pais[pais] )
+
+    MEASURE Medidas[Participación del principal] =
+        MAXX ( ALL ( Pais[pais] ), [Participación] )
+
+    MEASURE Medidas[Participación top 3] =
+        SUMX ( TOPN ( 3, ALL ( Pais[pais] ), [FOB 12m], DESC ), [Participación] )
+
+    // ---------- Estabilidad de los compradores ----------
+    MEASURE Medidas[Meses con compra] =
+        VAR Corte = MAX ( Fecha[fecha] )
+        RETURN
+            CALCULATE (
+                COUNTROWS ( FILTER ( VALUES ( Fecha[fecha] ), [FOB sin zonas francas] > 0 ) ),
+                FILTER ( ALL ( Fecha ), Fecha[fecha] > EDATE ( Corte, -12 ) && Fecha[fecha] <= Corte )
+            )
+
+    MEASURE Medidas[Ventas a frecuentes] =
+        SUMX ( FILTER ( ALL ( Pais[pais] ), [Meses con compra] >= 9 ), [Participación] )
+
+    MEASURE Medidas[Color comprador] =
+        IF ( [Meses con compra] >= 9, "#008573", "#C2610C" )
+
+    // ---------- Frontera ----------
+    MEASURE Medidas[Paso por Ipiales 12m] =
+        VAR Corte = MAX ( Fecha[fecha] )
+        RETURN
+            CALCULATE (
+                SUM ( Aduana[fob_usd] ),
+                Aduana[aduana] = "Ipiales",
+                ALL ( Departamento ),
+                FILTER ( ALL ( Fecha ), Fecha[fecha] > EDATE ( Corte, -12 ) && Fecha[fecha] <= Corte )
+            )
+
+    MEASURE Medidas[Origen Nariño por Ipiales 12m] =
+        VAR Corte = MAX ( Fecha[fecha] )
+        RETURN
+            CALCULATE (
+                SUM ( Aduana[fob_usd] ),
+                Aduana[aduana] = "Ipiales",
+                ALL ( Departamento ),
+                Departamento[departamento] = "Nariño",
+                FILTER ( ALL ( Fecha ), Fecha[fecha] > EDATE ( Corte, -12 ) && Fecha[fecha] <= Corte )
+            )
+
+    // ---------- Textos ----------
+    MEASURE Medidas[Titular] =
+        "Tres países compran el " & FORMAT ( [Participación top 3], "0%" )
+            & " de lo que exporta " & SELECTEDVALUE ( Departamento[departamento], "Colombia" )
+
+    MEASURE Medidas[Corte de datos] =
+        "Datos hasta " & FORMAT ( MAX ( Fecha[fecha] ), "mm/yyyy" ) & ". Últimos 12 meses, FOB. Fuente: DANE."
+
+EVALUATE
+CALCULATETABLE (
+    ROW (
+        "FOB 12m", [FOB 12m],
+        "Variación 12m", [Variación 12m],
+        "HHI", [HHI],
+        "HHI Colombia", [HHI Colombia],
+        "Compradores equivalentes", [Compradores equivalentes],
+        "Principal destino", [Principal destino],
+        "Participación del principal", [Participación del principal],
+        "Participación top 3", [Participación top 3],
+        "Ventas a frecuentes", [Ventas a frecuentes],
+        "Paso por Ipiales 12m", [Paso por Ipiales 12m],
+        "Origen Nariño por Ipiales 12m", [Origen Nariño por Ipiales 12m]
+    ),
+    Departamento[departamento] = "Nariño"
+)

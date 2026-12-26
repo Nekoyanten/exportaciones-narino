@@ -1,0 +1,42 @@
+{
+  "name": "Exportaciones Nariño",
+  "dataColors": [
+    "#008573",
+    "#C2610C",
+    "#8A9A98",
+    "#2F6DB5",
+    "#7A5BA6",
+    "#B08900"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#16302E",
+  "tableAccent": "#008573",
+  "good": "#2E7D32",
+  "neutral": "#8A9A98",
+  "bad": "#B3261E",
+  "maximum": "#008573",
+  "center": "#DCEBE8",
+  "minimum": "#F4F8F7",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16302E"
+    },
+    "title": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16302E"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#16302E"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#5B6F6C"
+    }
+  }
+}

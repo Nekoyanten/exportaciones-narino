@@ -1,0 +1,40 @@
+puesto,pais_id,pais,fob_12m,participacion,meses_con_compra,tipo_comprador,peor_caida,impacto_si_se_repite
+1,USA,Estados Unidos,88872331.08,0.344633,12,Frecuente,-0.379921,-0.130933
+2,IND,India,40922215.65,0.15869,5,Intermitente,,
+3,BEL,Bélgica,34009684.46,0.131884,11,Frecuente,-0.957686,-0.126304
+4,CMR,Camerún,23688793.57,0.091861,4,Intermitente,,
+5,CAN,Canadá,15494234.6,0.060084,9,Frecuente,-0.552748,-0.033211
+6,CHN,China,7728234.42,0.029969,11,Frecuente,,
+7,ECU,Ecuador,6985372.87,0.027088,12,Frecuente,-0.777767,-0.021068
+8,DEU,Alemania,5651279.67,0.021915,7,Intermitente,-0.660413,-0.014473
+9,NLD,Países Bajos,4921342.99,0.019084,6,Intermitente,-0.927135,-0.017694
+10,ESP,España,3914882.88,0.015181,12,Frecuente,-0.958724,-0.014555
+11,KOR,Corea del Sur,3079868.93,0.011943,10,Frecuente,,
+12,ARE,Emiratos Árabes Unidos,2844770.62,0.011032,5,Intermitente,-0.99792,-0.011009
+13,BRA,Brasil,2569408.45,0.009964,1,Ocasional,-0.999558,-0.009959
+14,COG,Congo,2488657.25,0.009651,2,Ocasional,,
+15,GBR,Reino Unido,2069375.41,0.008025,8,Intermitente,-0.884337,-0.007097
+16,MEX,México,1510949.14,0.005859,1,Ocasional,-1.0,-0.005859
+17,VNM,Vietnam,1351016.61,0.005239,3,Ocasional,,
+18,SAU,Arabia Saudita,1298395.59,0.005035,2,Ocasional,,
+19,VEN,Venezuela,1115408.89,0.004325,2,Ocasional,,
+20,FRA,Francia,1110163.65,0.004305,2,Ocasional,,
+21,GRC,Grecia,1104014.82,0.004281,4,Intermitente,,
+22,JPN,Japón,881598.66,0.003419,4,Intermitente,-0.589696,-0.002016
+23,ITA,Italia,775879.83,0.003009,3,Ocasional,,
+24,FIN,Finlandia,775237.49,0.003006,1,Ocasional,,
+25,PER,Perú,741839.01,0.002877,7,Intermitente,,
+26,TWN,Taiwán,525477.37,0.002038,3,Ocasional,,
+27,EST,Estonia,288461.0,0.001119,2,Ocasional,,
+28,NZL,Nueva Zelanda,223090.68,0.000865,2,Ocasional,,
+29,ZAF,Sudáfrica,161303.44,0.000626,1,Ocasional,,
+30,POL,Polonia,160593.1,0.000623,1,Ocasional,,
+31,ABW,Aruba,137810.58,0.000534,3,Ocasional,,
+32,LVA,Letonia,136279.86,0.000528,2,Ocasional,,
+33,URY,Uruguay,127954.23,0.000496,2,Ocasional,,
+34,CRI,Costa Rica,77824.89,0.000302,5,Intermitente,,
+35,HKG,Hong Kong,66407.4,0.000258,4,Intermitente,,
+36,DOM,República Dominicana,28070.7,0.000109,1,Ocasional,-0.99384,-0.000108
+37,SLV,El Salvador,25337.99,9.8e-05,1,Ocasional,,
+38,PRI,Puerto Rico,7597.8,2.9e-05,2,Ocasional,,
+39,DNK,Dinamarca,4063.52,1.6e-05,1,Ocasional,,
