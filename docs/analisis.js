@@ -194,3 +194,47 @@ export function construir(filas, col, formato = 'auto') {
   return { informe, ventana, hasta: conFecha ? deIndice(ultimo) : null, desde: conFecha ? deIndice(Math.max(primero, ultimo - 11)) : null,
     ambito: { destinos: [...destinos.values()], hhi, productos, previo } };
 }
+
+// ---------- Decidir ----------
+// Ubica a cada comprador según cuánto pesa y qué tan seguido compra, y calcula qué haría falta
+// para bajar la concentración. Devuelve números; la página los convierte en frases.
+export const GRANDE = 0.05; // desde el 5 % de las ventas, perder al comprador se nota en el total
+
+export function grupo(p, frecuente) {
+  const grande = p.parte >= GRANDE, seguido = p.meses >= frecuente;
+  return grande ? (seguido ? 'cuidar' : 'asegurar') : seguido ? 'crecer' : 'ocasional';
+}
+
+// Cuánto habría que venderles de más a los compradores de `base` (en proporción a lo que ya compran)
+// para que el HHI llegue a `objetivo`. null si ya está por debajo o si no se alcanza.
+export function metaDiversificar(lista, base, objetivo) {
+  const actual = concentracion(lista.map((p) => p.valor));
+  if (actual <= objetivo || !base.length) return null;
+  const enBase = new Set(base), suma = base.reduce((s, p) => s + p.valor, 0), total = lista.reduce((s, p) => s + p.valor, 0);
+  const con = (extra) => concentracion(lista.map((p) => (enBase.has(p) ? p.valor * (1 + extra / suma) : p.valor)));
+  // Si los de la base crecen demasiado, la concentración vuelve a subir (pasan a ser ellos los grandes).
+  // Primero se busca el punto más bajo y después, antes de él, el primer valor que cumple el objetivo.
+  let a = 0, b = total * 50;
+  for (let i = 0; i < 100; i++) { const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3; if (con(m1) <= con(m2)) b = m2; else a = m1; }
+  let lo = 0, hi = (a + b) / 2;
+  if (con(hi) > objetivo) return null;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (con(m) > objetivo) lo = m; else hi = m; }
+  return { objetivo, extra: hi, crecimiento: hi / suma, sobreTotal: hi / total };
+}
+
+export function decidir(r, { frecuente = 9, objetivo = 0.15 } = {}) {
+  const grupos = { cuidar: [], asegurar: [], crecer: [], ocasional: [] };
+  for (const p of r.lista) grupos[grupo(p, frecuente)].push(p);
+  const parte = (l) => l.reduce((s, p) => s + p.parte, 0);
+  // Para crecer se apuesta primero por quien ya compra seguido; si no hay, por todos menos los tres primeros.
+  const base = grupos.crecer.length ? grupos.crecer : r.lista.slice(3);
+  const acciones = [];
+  if (grupos.asegurar.length) acciones.push({ tipo: 'asegurar', compradores: grupos.asegurar, parte: parte(grupos.asegurar) });
+  const primero = r.lista[0];
+  if (primero && primero.parte >= 0.25) acciones.push({ tipo: 'principal', comprador: primero, parte: primero.parte });
+  const meta = metaDiversificar(r.lista, base, Math.min(objetivo, LIMITE));
+  if (meta) acciones.push({ tipo: 'diversificar', base, desdeCrecer: base === grupos.crecer, ...meta });
+  else if (r.hhi <= Math.min(objetivo, LIMITE) && r.lista.length > 1) acciones.push({ tipo: 'mantener', hhi: r.hhi });
+  if (grupos.crecer.length) acciones.push({ tipo: 'crecer', compradores: grupos.crecer, parte: parte(grupos.crecer) });
+  return { grupos, acciones, meta };
+}

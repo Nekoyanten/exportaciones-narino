@@ -82,6 +82,26 @@ El nivel cambia con la definición. Por eso la conclusión no es "moderada" a se
 
 Los límites de 35 % y 70 % son una propuesta propia.
 
+## De los indicadores a las prioridades
+
+El tablero ubica a cada comprador con dos preguntas: ¿pesa el 5 % o más de las ventas? y ¿compró 9 o más de los últimos 12 meses?
+
+| | Compra 9 meses o más | Compra menos |
+|---|---|---|
+| **Pesa 5 % o más** | Cuidar: es la base de las ventas | Asegurar: mucho dinero que llega sin regularidad |
+| **Pesa menos del 5 %** | Hacer crecer: ya confía y compra seguido | Ocasionales: no cambian el resultado |
+
+El 5 % es el punto desde el cual perder a ese comprador se nota en el total. Los 9 meses son la misma regla de compradores frecuentes que se usa en el resto del análisis. Con archivos propios de menos de 12 meses, el límite pasa a ser tres cuartas partes de los meses disponibles.
+
+Con eso, las prioridades salen en este orden:
+
+1. **Asegurar** a los grandes intermitentes, porque es el ingreso menos predecible.
+2. **Prepararse** si el principal comprador pesa el 25 % o más. El golpe se calcula con su peor caída histórica de un año a otro, o con la mitad si no hay historia.
+3. **Señalar el producto más frágil:** el de 10 % o más de las ventas con menos compras frecuentes, o con un comprador que tenga más de la mitad.
+4. **Fijar una meta:** cuánto más tendrían que comprar los de "hacer crecer", en proporción a lo que ya compran, para que el HHI baje a 0,15. Se resuelve por búsqueda numérica: si esos compradores crecen demasiado, la concentración vuelve a subir, así que se toma el primer valor que cumple la meta.
+
+Son reglas simples a propósito: cualquiera puede revisarlas en [analisis.js](analisis.js) y las pruebas en `tests/analisis.test.mjs` las comprueban con casos hechos a mano.
+
 ## Controles
 
 - Seis pruebas en SQL: meses completos, totales iguales, países y departamentos reconocidos, valores válidos, participaciones que suman 100 %.

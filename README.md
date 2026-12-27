@@ -1,6 +1,6 @@
 # Exportaciones de Nariño: a quién le vendemos y qué tan riesgoso es
 
-Mide, con datos oficiales del DANE, qué exporta Nariño, quién lo compra y qué pasaría si un comprador grande deja de comprar.
+Mide, con datos oficiales del DANE, qué exporta Nariño, quién lo compra y qué pasaría si un comprador grande deja de comprar. Además dice qué hacer: a qué comprador asegurar, a cuál cuidar y a cuáles venderles más.
 
 **[Abrir el tablero](https://nekoyanten.github.io/exportaciones-narino/)** · También analiza tus propias ventas: sube un Excel o un CSV.
 
@@ -20,6 +20,19 @@ Las cifras se actualizan solas en [docs/RESULTADOS.md](docs/RESULTADOS.md).
 
 ![Principal comprador de la palma de Nariño, año por año](docs/capturas/detalle.webp)
 
+## Qué haría con esto
+
+Los números sirven si cambian una decisión. El tablero ubica a cada país según cuánto compra y qué tan seguido lo hace, y de ahí saca cuatro prioridades:
+
+1. **Asegurar a India y Camerún.** Pagan el 25 % de las ventas, pero compraron solo 4 o 5 meses del último año. Un contrato anual o pedidos programados volverían predecible ese ingreso.
+2. **Prepararse por si Estados Unidos compra menos.** Paga el 34,5 %. Si repitiera su peor caída (38 %), Nariño perdería US$33,8 millones, el 13 % del total.
+3. **Buscar compradores para la palma.** Es el 28 % de las ventas, India compra el 56 % y ninguna parte va a países que compren todos los meses.
+4. **Meta medible: bajar el HHI a 0,15.** Se logra si China, Ecuador, España y Corea del Sur, que ya compran casi todos los meses, compran US$29 millones más al año.
+
+![Matriz de compradores y prioridades de Nariño](docs/capturas/decisiones.webp)
+
+Las mismas reglas se aplican a las ventas de cualquier negocio que suba su archivo. Están en [docs/analisis.js](docs/analisis.js) y tienen pruebas con casos que se verifican a mano.
+
 ## Qué resuelve
 
 El DANE publica cada mes las declaraciones de exportación, pero en archivos sueltos, con formatos que cambian y códigos difíciles de leer. Este proyecto los convierte en una respuesta para quien exporta o apoya a exportadores: de quién se depende, si ese comprador es constante y cuánto se perdería.
@@ -30,6 +43,7 @@ El DANE publica cada mes las declaraciones de exportación, pero en archivos sue
 - Une 190 meses, 2011 a 2026, en una sola base.
 - Calcula participación, HHI, tres primeros compradores y frecuencia de compra para Nariño, Colombia y los demás departamentos.
 - Simula la caída de cualquier comprador, en la web o en Excel.
+- Convierte el resultado en prioridades: ubica a cada comprador en una matriz (cuidar, asegurar, hacer crecer, ocasionales) y calcula cuánto habría que venderles a los compradores constantes para bajar la concentración.
 - Analiza el archivo de cualquier negocio: reconoce las columnas, limpia los datos, explica qué filas dejó fuera y muestra las gráficas.
 - Compara sus totales con el boletín oficial y se detiene si no cuadran.
 - Se ejecuta solo dos veces al mes y guarda los datos nuevos.
@@ -83,6 +97,7 @@ Para ver el tablero en tu equipo: `python -m http.server -d docs` y abre `http:/
 - **La zona franca no es un comprador extranjero.** Entre 2016 y 2020 salieron de Nariño US$152 millones en oro hacia zonas francas colombianas. Contarlas como destino falsea el resultado.
 - **No confiar en una columna solo porque es oficial.** Hasta 2024, el código ISO de país del archivo original trae errores (filas de Panamá marcadas como Islas Marianas). Uso el código numérico y la tabla de correspondencia del DANE.
 - **El HHI no basta.** Trata igual a quien compra cada mes y a quien compró un solo barco. Por eso agregué la frecuencia de compra.
+- **Un tablero no basta si no dice qué hacer.** La primera versión mostraba cifras y gráficas. La matriz de compradores y la meta de diversificación responden a otra pregunta: qué haría alguien de una cooperativa al día siguiente de verlo.
 - **Validar antes de publicar.** Diez totales se comparan con el boletín del DANE. En este corte la diferencia es cero.
 
 El detalle está en [docs/METODOLOGIA.md](docs/METODOLOGIA.md) y las fuentes, en [docs/FUENTES.md](docs/FUENTES.md).

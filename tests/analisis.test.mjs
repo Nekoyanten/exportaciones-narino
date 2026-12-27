@@ -1,4 +1,4 @@
-// Pruebas del análisis que ocurre en el navegador:  node --test tests/
+// Pruebas del análisis que ocurre en el navegador:  node --test tests/*.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leerCSV, separar, formatoNumerico, aNumero, aMes, adivinar, construir, resumir } from '../docs/analisis.js';
@@ -65,4 +65,41 @@ test('funciona sin fecha ni producto', () => {
   const r = construir([['A', '1.000,5'], ['B', '500']], { comprador: 0, valor: 1, fecha: null, producto: null });
   assert.equal(r.hasta, null);
   assert.equal(resumir(r.ambito.destinos).total, 1500.5);
+});
+
+test('ubica a cada comprador en la matriz de decisión', async () => {
+  const { grupo } = await import('../docs/analisis.js');
+  assert.equal(grupo({ parte: 0.30, meses: 12 }, 9), 'cuidar');
+  assert.equal(grupo({ parte: 0.16, meses: 5 }, 9), 'asegurar');
+  assert.equal(grupo({ parte: 0.03, meses: 11 }, 9), 'crecer');
+  assert.equal(grupo({ parte: 0.01, meses: 2 }, 9), 'ocasional');
+  assert.equal(grupo({ parte: 0.05, meses: 9 }, 9), 'cuidar', 'el 5 % y los 9 meses cuentan como grandes y frecuentes');
+});
+
+test('la meta de diversificación se verifica a mano', async () => {
+  const { metaDiversificar, concentracion } = await import('../docs/analisis.js');
+  // 60/20/20: HHI = 0,44. Con 40 más para B y C (quedan 40/40 y total 140): HHI = 6.800 / 19.600 = 0,3469.
+  const lista = [{ valor: 60 }, { valor: 20 }, { valor: 20 }];
+  const m = metaDiversificar(lista, lista.slice(1), 6800 / 19600);
+  assert.ok(Math.abs(m.extra - 40) < 1e-6, String(m.extra));
+  assert.ok(Math.abs(m.crecimiento - 1) < 1e-6);
+  assert.ok(Math.abs(concentracion([60, 40, 40]) - 6800 / 19600) < 1e-12);
+  assert.equal(metaDiversificar(lista, lista.slice(1), 0.3), null, 'por debajo de 1/3 no se llega: B y C pasarían a concentrar');
+  assert.equal(metaDiversificar(lista, lista.slice(1), 0.5), null, 'ya está por debajo');
+  assert.equal(metaDiversificar([{ valor: 1 }], [], 0.1), null, 'sin a quién venderle más');
+});
+
+test('las acciones salen en orden y con la plata en juego', async () => {
+  const { decidir } = await import('../docs/analisis.js');
+  const r = resumir([
+    ['EE. UU.', 'Café', 50, 0xfff], ['India', 'Palma', 30, 0b11111],
+    ...Array.from({ length: 10 }, (_, i) => [`País ${i}`, 'Café', 2, 0xfff]),
+  ], '', 9);
+  const d = decidir(r, { frecuente: 9 });
+  assert.deepEqual(d.acciones.map((a) => a.tipo), ['asegurar', 'principal', 'diversificar', 'crecer']);
+  assert.deepEqual(d.grupos.cuidar.map((p) => p.nombre), ['EE. UU.']);
+  assert.equal(d.grupos.crecer.length, 10);
+  assert.ok(d.meta.desdeCrecer === undefined && d.acciones[2].desdeCrecer);
+  assert.equal(d.acciones[0].compradores[0].nombre, 'India');
+  assert.ok(d.meta.extra > 0);
 });

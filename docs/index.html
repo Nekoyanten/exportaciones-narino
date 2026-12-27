@@ -5,19 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; form-action 'none'; base-uri 'none'">
 <title>Exportaciones de Nariño: a quién le vendemos y qué tan riesgoso es</title>
-<meta name="description" content="Tablero con datos oficiales del DANE: destinos, productos y riesgo de depender de pocos compradores.">
+<meta name="description" content="Con datos oficiales del DANE: a quién le vende Nariño, qué tan seguido le compran y qué hacer para depender menos de pocos compradores.">
 <meta property="og:title" content="Exportaciones de Nariño: a quién le vendemos y qué tan riesgoso es">
 <meta property="og:image" content="https://nekoyanten.github.io/exportaciones-narino/capturas/portada.webp">
-<meta name="theme-color" content="#0b2b2a">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%233fe3cb' d='M12 1c.8 7 4 10.2 11 11-7 .8-10.2 4-11 11-.8-7-4-10.2-11-11 7-.8 10.2-4 11-11Z'/></svg>">
+<meta name="theme-color" content="#e8ecec">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='1' y='9' width='9' height='6' fill='%232f5d7c'/><rect x='11' y='9' width='5' height='6' fill='%23c8931a'/><rect x='17' y='9' width='6' height='6' fill='%23b3302a'/></svg>">
+<link rel="preload" href="fuentes/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="tablero.css">
 </head>
 <body>
-<header class="ancho">
-  <nav aria-label="Enlaces"><a href="https://nekoyanten.github.io">Nicolas Yantén</a><a href="https://github.com/Nekoyanten/exportaciones-narino">Ver código</a></nav>
+<header class="ancho portada">
+  <nav aria-label="Enlaces"><a href="https://nekoyanten.github.io">Nicolas Yantén</a><a href="https://github.com/Nekoyanten/exportaciones-narino">Código en GitHub</a></nav>
   <h1 id="titular" aria-live="polite">Exportaciones de Nariño</h1>
-  <p id="corte">Cargando los datos…</p>
-  <p class="acciones"><button type="button" class="boton" id="abrir-subir" aria-expanded="false" aria-controls="subir">Analizar mis datos</button><button type="button" class="boton claro" id="volver" hidden>Volver a los datos de Nariño</button><a id="ir-proceso" href="#proceso">Cómo se hizo</a></p>
+  <p id="corte" class="entrada">Cargando los datos…</p>
+  <figure id="cinta" class="cinta" hidden>
+    <div id="cinta-dibujo"></div>
+    <figcaption id="cinta-leyenda"></figcaption>
+  </figure>
+  <p class="acciones"><button type="button" class="boton" id="abrir-subir" aria-expanded="false" aria-controls="subir">Analizar mis ventas</button><button type="button" class="boton claro" id="volver" hidden>Volver a los datos de Nariño</button><a id="ir-decidir" href="#decidir">Qué hacer con esto</a></p>
 </header>
 
 <section id="subir" class="ancho" aria-labelledby="t-subir" hidden>
@@ -49,98 +54,108 @@
 </section>
 
 <main id="tablero" hidden>
-  <form class="filtros ancho" aria-label="Filtros">
-    <label id="l-ambito">Departamento <select id="ambito"></select></label>
-    <label id="l-producto">Producto <select id="producto"></select></label>
-  </form>
-
-  <p id="aviso" class="aviso ancho" hidden></p>
-  <dl id="cifras" class="cifras ancho"></dl>
-
-  <section class="ancho" id="limpieza" hidden>
-    <article>
-      <h2>Qué se hizo con tu archivo</h2>
-      <ul id="informe" class="notas"></ul>
-      <p><button type="button" class="mas" id="descargar">Descargar el resumen por comprador (CSV)</button></p>
-    </article>
+  <section id="limpieza" class="ancho" hidden>
+    <h2>Qué se hizo con tu archivo</h2>
+    <ul id="informe" class="notas"></ul>
+    <p><button type="button" class="mas" id="descargar">Descargar el resumen por comprador (CSV)</button></p>
   </section>
 
-  <section class="ancho dos">
-    <article>
-      <h2>¿A quién le vende?</h2>
-      <p class="leyenda" id="leyenda-destinos"></p>
-      <div id="destinos"></div>
-    </article>
-    <article id="a-estabilidad">
-      <h2>¿Qué vende y qué tan estable es cada producto?</h2>
-      <p class="apoyo" id="n-estable"></p>
-      <div id="estabilidad"></div>
-    </article>
+  <section id="decidir" class="banda" aria-labelledby="t-decidir">
+    <div class="ancho">
+      <h2 id="t-decidir" class="grande">Qué hacer con esto</h2>
+      <p class="entrada" id="decidir-entrada">No todos los compradores pesan igual. Importa cuánto compran y también qué tan seguido.</p>
+      <div class="decidir">
+        <figure id="a-matriz">
+          <div id="matriz" class="grafica"></div>
+          <figcaption class="apoyo" id="matriz-nota"></figcaption>
+        </figure>
+        <ol id="acciones" class="prioridades"></ol>
+      </div>
+    </div>
   </section>
 
-  <section class="ancho" id="a-anios">
-    <article>
+  <div class="ancho explorar">
+    <h2 class="grande">Los datos, para revisarlos por tu cuenta</h2>
+    <form class="filtros" aria-label="Filtros">
+      <label id="l-ambito">Departamento <select id="ambito"></select></label>
+      <label id="l-producto">Producto <select id="producto"></select></label>
+    </form>
+
+    <p id="aviso" class="aviso" hidden></p>
+    <dl id="cifras" class="cifras"></dl>
+
+    <section class="dos">
+      <article>
+        <h2>A quién le vende</h2>
+        <p class="leyenda" id="leyenda-destinos"></p>
+        <div id="destinos"></div>
+      </article>
+      <article id="a-estabilidad">
+        <h2>Qué vende y qué tan estable es cada producto</h2>
+        <p class="apoyo" id="n-estable"></p>
+        <div id="estabilidad"></div>
+      </article>
+    </section>
+
+    <section id="a-anios">
       <h2>Ventas por año y producto</h2>
       <p class="leyenda" id="leyenda-anios"></p>
       <div id="anios" class="grafica"></div>
-    </article>
-  </section>
+    </section>
 
-  <section class="ancho dos">
-    <article id="a-historia">
-      <h2>¿Cómo ha cambiado la concentración?</h2>
-      <p class="apoyo">Índice HHI de los últimos 12 meses, todos los productos. Mientras más alto, menos compradores. Desde 0,18 se considera alta.</p>
-      <div id="historia" class="grafica"></div>
-    </article>
-    <article>
-      <h2>¿Y si un comprador falla?</h2>
-      <p class="apoyo">Elige un comprador y mueve el control. Supone que lo perdido no se vende en otra parte.</p>
-      <div class="simulador">
+    <section class="dos">
+      <article id="a-historia">
+        <h2>Cómo ha cambiado la concentración</h2>
+        <p class="apoyo">Índice HHI de los últimos 12 meses, todos los productos. Mientras más alto, menos compradores. Desde 0,18 se considera alta.</p>
+        <div id="historia" class="grafica"></div>
+      </article>
+      <article class="simulador">
+        <h2>Si un comprador falla</h2>
+        <p class="apoyo">Elige un comprador y mueve el control. Supone que lo perdido no se vende en otra parte.</p>
         <label>Comprador <select id="sim-pais"></select></label>
         <label for="sim-caida">Compra <output id="sim-valor" for="sim-caida"></output> menos</label>
         <input id="sim-caida" type="range" min="0" max="100" step="1">
         <dl id="sim-resultado" class="resultado" aria-live="polite"></dl>
         <p id="sim-nota" class="apoyo"></p>
-      </div>
-    </article>
-  </section>
+      </article>
+    </section>
 
-  <section class="ancho dos" id="solo-dane">
-    <article>
-      <h2>¿Está mejor o peor que otros departamentos?</h2>
-      <p class="apoyo">HHI por destino. Solo los que exportan más de US$20 millones. Toca uno para verlo.</p>
-      <div id="comparacion"></div>
-    </article>
-    <article>
-      <h2>La frontera engaña</h2>
-      <p id="frontera" class="lectura"></p>
-      <h2>Cómo leer estos datos</h2>
-      <ul class="notas">
-        <li>"Comprador" es el país de destino. El DANE no publica qué empresa compra.</li>
-        <li>Cada departamento cuenta lo que se produjo allí, no lo que solo pasó por él.</li>
-        <li>Valor FOB en dólares, sin flete ni seguro. Las cifras son provisionales.</li>
-        <li>Se excluyen las zonas francas, porque están en Colombia.</li>
-        <li>El límite de 0,18 viene de estudios de competencia. Aquí es una referencia.</li>
-      </ul>
-      <p><a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/docs/METODOLOGIA.md">Metodología completa</a> · <a href="https://github.com/Nekoyanten/exportaciones-narino/raw/main/excel/exportaciones-narino.xlsx">Descargar el Excel</a></p>
-    </article>
-  </section>
+    <section class="dos" id="solo-dane">
+      <article>
+        <h2>Frente a otros departamentos</h2>
+        <p class="apoyo">HHI por destino. Solo los que exportan más de US$20 millones. Toca uno para verlo.</p>
+        <div id="comparacion"></div>
+      </article>
+      <article>
+        <h2>La frontera engaña</h2>
+        <p id="frontera" class="lectura"></p>
+        <h2>Cómo leer estos datos</h2>
+        <ul class="notas">
+          <li>"Comprador" es el país de destino. El DANE no publica qué empresa compra.</li>
+          <li>Cada departamento cuenta lo que se produjo allí, no lo que solo pasó por él.</li>
+          <li>Valor FOB en dólares, sin flete ni seguro. Las cifras son provisionales.</li>
+          <li>Se excluyen las zonas francas, porque están en Colombia.</li>
+          <li>El límite de 0,18 viene de estudios de competencia. Aquí es una referencia.</li>
+        </ul>
+        <p class="enlaces"><a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/docs/METODOLOGIA.md">Metodología completa</a><a href="https://github.com/Nekoyanten/exportaciones-narino/raw/main/excel/exportaciones-narino.xlsx">Descargar el Excel</a></p>
+      </article>
+    </section>
 
-  <section class="ancho" id="proceso">
-    <article>
-      <h2>Cómo se hizo el análisis de Nariño</h2>
+    <section id="proceso">
+      <h2>Cómo se hizo</h2>
       <ol class="pasos">
         <li><h3>La pregunta</h3><p>¿De cuántos compradores depende Nariño y qué pasa si uno deja de comprar?</p></li>
         <li><h3>Los datos</h3><p>Archivos mensuales del DANE desde 2011. Un programa en <a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/pipeline/descargar.py">Python</a> los descarga y revisa si hay nuevos dos veces al mes.</p></li>
         <li><h3>La limpieza</h3><p>Los formatos cambian de un año a otro y algunos códigos de país vienen mal. Se <a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/pipeline/limpiar.py">corrigen y unifican</a>.</p></li>
         <li><h3>La medición</h3><p>Con <a href="https://github.com/Nekoyanten/exportaciones-narino/tree/main/sql">SQL</a> se calcula cuánto pesa cada comprador, cada cuánto compra y el índice HHI.</p></li>
         <li><h3>La comprobación</h3><p>Diez totales se comparan con el boletín del DANE. Si no cuadran, no se publica nada.</p></li>
+        <li><h3>La decisión</h3><p>Cada comprador cae en un grupo y de ahí sale qué hacer. Las reglas están en <a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/docs/analisis.js">analisis.js</a> y tienen pruebas.</p></li>
       </ol>
-    </article>
-  </section>
+    </section>
+  </div>
 </main>
 
-<footer class="ancho"><p id="fuente">Fuente: DANE, microdatos de exportaciones.</p><p>De datos dispersos a algo con forma.</p></footer>
+<footer class="ancho"><p id="fuente">Fuente: DANE, microdatos de exportaciones.</p><p>Nicolas Yantén. De datos dispersos a algo con forma.</p></footer>
 <div id="globo" role="status" hidden></div>
 <noscript><p class="ancho">El tablero necesita JavaScript. Las cifras están en <a href="https://github.com/Nekoyanten/exportaciones-narino/blob/main/docs/RESULTADOS.md">este resumen</a>.</p></noscript>
 <script src="lib/read-excel-file.min.js" defer></script>
