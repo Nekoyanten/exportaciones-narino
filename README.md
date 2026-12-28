@@ -116,5 +116,5 @@ La lectura de Excel en el navegador usa [read-excel-file](https://www.npmjs.com/
 
 ---
 
-Nicolas Yantén · [Portafolio](https://nekoyanten.github.io)
+Nicolas Yanten · [Portafolio](https://nekoyanten.github.io)
 De datos dispersos a algo con forma.

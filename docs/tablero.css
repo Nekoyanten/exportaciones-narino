@@ -1,27 +1,26 @@
-/* Colores de Nariño: la niebla de Pasto, el café, la palma del Pacífico y el rojo y el amarillo del barniz de Pasto.
-   El rojo solo marca riesgo; el amarillo, compras intermitentes. */
-@font-face { font-family: Bricolage; src: url(fuentes/bricolage-grotesque-latin-wght-normal.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: 'Source Serif'; src: url(fuentes/source-serif-4-latin-wght-normal.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: 'Source Serif'; src: url(fuentes/source-serif-4-latin-wght-italic.woff2) format('woff2'); font-weight: 200 900; font-style: italic; font-display: swap; }
+/* Los colores y las letras del portafolio. Violeta: compra constante. Ámbar: compra a veces. Coral: riesgo. */
+@font-face { font-family: Hanken; src: url(fuentes/hanken-grotesk-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Bebas; src: url(fuentes/bebas-neue-latin-400-normal.woff2) format('woff2'); font-display: swap; }
 :root {
-  --niebla: #e8ecec; --papel: #f8f9f8; --tinta: #1c2733; --tenue: #4f5c66; --linea: #c3cccf;
-  --fijo: #2f5d7c; --aveces: #c8931a; --barniz: #b3302a; --palma: #4f7b3a; --cafe: #7b4a2b; --mar: #3e7f8f; --resto: #a3adb2;
-  --sans: Bricolage, 'Segoe UI', system-ui, sans-serif; --serif: 'Source Serif', Georgia, serif;
+  color-scheme: dark;
+  --niebla: #07050f; --papel: #120d22; --tinta: #eadfff; --tenue: #aca1c6; --linea: #372c55;
+  --fijo: #9d6bff; --aveces: #e0a33e; --barniz: #ff6f7d; --palma: #4fb58f; --cafe: #b8794a; --mar: #5aa9e6; --resto: #766c91;
+  --sans: Hanken, system-ui, sans-serif; --serif: var(--sans); --titular: Bebas, Impact, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 5rem; }
-body { background: var(--niebla); color: var(--tinta); font: 400 1.0625rem/1.6 var(--serif); min-height: 100vh; }
+body { background: linear-gradient(rgb(7 5 15 / .25), rgb(7 5 15 / .25)), url(nebulosa.webp) center / cover fixed, #07050f; color: var(--tinta); font: 400 1.0625rem/1.6 var(--serif); min-height: 100vh; }
 .ancho { width: min(1180px, 100% - 2.4rem); margin-inline: auto; }
 a { color: var(--tinta); text-decoration-color: var(--fijo); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
 a:hover { text-decoration-color: var(--barniz); }
 :focus-visible { outline: 2.5px solid var(--fijo); outline-offset: 3px; }
-h1, h2, h3, label, button, select, dt, th, nav, output, .boton, .grafica text, .cifras dd.numero, .resultado dd { font-family: var(--sans); }
+h3, label, button, select, dt, th, nav, output, .boton, .grafica text, .cifras dd.numero, .resultado dd { font-family: var(--sans); }
 
 /* Portada */
 nav { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0 3.2rem; font-size: .95rem; }
 nav a { text-decoration: none; } nav a:hover { text-decoration: underline; }
-h1 { max-width: 17ch; font-size: clamp(2.4rem, 6.4vw, 4.8rem); font-weight: 700; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+h1 { max-width: 25ch; font: 400 clamp(3.2rem, 8.4vw, 6.4rem)/.92 var(--titular); text-wrap: balance; }
 .entrada { max-width: 60ch; margin-top: 1rem; color: var(--tenue); font-size: 1.2rem; line-height: 1.55; }
 .cinta { margin: 2.6rem 0 0; }
 .cinta svg { display: block; width: 100%; height: auto; }
@@ -31,22 +30,22 @@ h1 { max-width: 17ch; font-size: clamp(2.4rem, 6.4vw, 4.8rem); font-weight: 700;
 .cinta .nota { flex-basis: 100%; color: var(--tenue); }
 
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.4rem; margin-top: 1.8rem; }
-.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; background: var(--tinta); color: var(--papel); border: 1.5px solid var(--tinta); border-radius: 6px; font-weight: 600; font-size: 1rem; cursor: pointer; }
-.boton:hover { background: var(--fijo); border-color: var(--fijo); }
-.boton.claro { background: none; color: var(--tinta); } .boton.claro:hover { background: var(--papel); }
+.boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; background: #b48cff; color: #07050f; border: 1.5px solid #b48cff; border-radius: 99px; font-weight: 600; font-size: 1rem; cursor: pointer; }
+.boton:hover { background: var(--tinta); border-color: var(--tinta); }
+.boton.claro { background: none; color: var(--tinta); border-color: #766c91; } .boton.claro:hover { background: var(--papel); }
 .acciones a { font-family: var(--sans); }
 
 /* Qué hacer con esto: la única franja de otro color, porque es la conclusión */
-.banda { margin-top: 4.5rem; padding: 3.5rem 0 3.8rem; background: var(--papel); border-block: 1px solid var(--linea); }
+.banda { margin-top: 4.5rem; padding: 3.5rem 0 3.8rem; background: rgb(18 13 34 / .82); border-block: 1px solid var(--linea); }
 h2 { font-size: 1.3rem; font-weight: 650; line-height: 1.25; letter-spacing: -.01em; }
-h2.grande { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -.02em; }
+h2.grande { font: 400 clamp(2.5rem, 5vw, 3.8rem)/.95 var(--titular); }
 h3 { font-size: 1.12rem; font-weight: 650; line-height: 1.3; }
 .decidir { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: start; margin-top: 2.2rem; }
 .decidir figure { margin: 0; }
 .prioridades { padding: 0; list-style: none; counter-reset: prioridad; }
 .prioridades li { counter-increment: prioridad; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 0 0 1.5rem; }
 .prioridades li + li { padding-top: 1.5rem; border-top: 1px solid var(--linea); }
-.prioridades li::before { content: counter(prioridad); font: 700 1.9rem/1 var(--sans); color: var(--tenue); }
+.prioridades li::before { content: counter(prioridad); font: 400 2.6rem/.9 var(--titular); color: var(--fijo); }
 .prioridades li:first-child::before { color: var(--barniz); }
 .prioridades p { margin-top: .35rem; }
 .prioridades .cifra { font-family: var(--sans); font-weight: 650; white-space: nowrap; }
@@ -64,7 +63,7 @@ select { display: block; width: 100%; min-height: 44px; margin-top: .25rem; padd
 .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 2rem; margin-top: 1.6rem; }
 dt { color: var(--tenue); font-size: .92rem; }
 dd.numero { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 650; line-height: 1.2; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
-dd { color: var(--tenue); font-size: .95rem; line-height: 1.45; }
+dd { color: var(--tenue); font-size: .95rem; line-height: 1.45; } dd.numero { color: var(--tinta); }
 .explorar section { margin-top: 3.6rem; }
 .dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem; }
 article { min-width: 0; }
@@ -98,7 +97,7 @@ output { color: var(--tinta); font-size: 1.3rem; font-weight: 650; }
 .lectura { margin: .6rem 0 2rem; }
 .notas { margin: .5rem 0 1rem; padding-left: 1.1rem; } .notas li { margin-bottom: .35rem; }
 .enlaces { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-family: var(--sans); }
-#globo { position: fixed; z-index: 5; max-width: 17rem; padding: .55rem .8rem; background: var(--tinta); color: var(--papel); border-radius: 4px; font: .9rem/1.4 var(--sans); pointer-events: none; white-space: pre-line; }
+#globo { position: fixed; z-index: 5; max-width: 17rem; padding: .55rem .8rem; background: var(--tinta); color: var(--papel); border-radius: 6px; font: .9rem/1.4 var(--sans); pointer-events: none; white-space: pre-line; }
 #solo-dane { align-items: start; } .acciones .mas { margin: 0; }
 .pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 2.4rem; margin-top: 1.2rem; padding: 0; list-style: none; counter-reset: paso; }
 .pasos li { counter-increment: paso; font-size: .98rem; } .pasos h3::before { content: counter(paso) ". "; color: var(--tenue); } .pasos p { margin-top: .3rem; color: var(--tenue); }
@@ -110,12 +109,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4
 .subir { padding: 1.6rem; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .zona { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; padding: 1.6rem 1rem; border: 2px dashed var(--linea); border-radius: 6px; }
-.zona .apoyo { margin: 0; } .zona.encima { border-color: var(--fijo); background: rgb(47 93 124 / .07); }
+.zona .apoyo { margin: 0; } .zona.encima { border-color: var(--fijo); background: rgb(157 107 255 / .12); }
 .zona:focus-within .boton { outline: 2.5px solid var(--fijo); outline-offset: 3px; }
 #error { margin-top: 1rem; } #columnas { margin-top: 1.5rem; }
 .campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; } .campos select { background: var(--niebla); }
 .desliza { overflow-x: auto; } #vista th, #vista td { padding-inline: .7rem; text-align: left; white-space: nowrap; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
-#vista .usada { background: rgb(47 93 124 / .1); }
+#vista .usada { background: rgb(157 107 255 / .16); }
 #limpieza { margin-top: 3rem; }
 
 @media (max-width: 900px) {
@@ -132,4 +131,4 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4
   .grafica text { font-size: 20px; } #matriz text { font-size: 17px; } #matriz .cuadrante { font-size: 18px; } #matriz .explica { font-size: 15px; }
   .banda { padding: 2.6rem 0; }
 }
-@media print { .filtros { position: static; } .banda { border: 0; } }
+@media print { :root { color-scheme: light; --niebla: #fff; --papel: #fff; --tinta: #1a1230; --tenue: #554b6e; --linea: #ccc4dd; } body { background: #fff; } .filtros { position: static; } .banda { border: 0; } }

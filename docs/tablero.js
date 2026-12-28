@@ -229,7 +229,7 @@ import { GRANDE, LIMITE, adivinar, concentracion, construir, decidir, grupo, lee
     const unidad = estado.propio ? 'Cada cuadro es 1 de cada 100 que vendes.' : 'Cada cuadro es un dólar de cada 100 exportados.';
     $('cinta-leyenda').innerHTML = visibles.map((p, i) => `<span><i style="background:${GRUPO[grupo(p, f)]}"></i>${texto(p.nombre)} <b>${cuadros[i]}</b></span>`).join('')
       + (resto.length ? `<span><i style="background:var(--resto);opacity:.55"></i>Otros ${resto.length} ${estado.propio ? (resto.length === 1 ? 'comprador' : 'compradores') : (resto.length === 1 ? 'país' : 'países')} <b>${cuadros.at(-1)}</b></span>` : '')
-      + `<span class="nota">${unidad} ${conFecha ? `Azul: compra casi todos los meses. Rojo: pesa mucho pero compra pocos meses, así que es el ingreso menos seguro.` : ''}</span>`;
+      + `<span class="nota">${unidad} ${conFecha ? `Violeta: compra casi todos los meses. Coral: pesa mucho pero compra pocos meses, así que es el ingreso menos seguro.` : ''}</span>`;
     $('cinta').hidden = false;
   }
 
